@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সিক্রেট মেসেজ</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff1c9;--dot:#ffd98a;--card:#ffffff;--ink:#2b2140;--line:#2b2140;
+  --pink:#ff5c8a;--blue:#4d8dff;--green:#3ecf8e;--yellow:#ffd23f;--soft:#f3ecff;--mute:#6b5f86;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#241a3d;--dot:#33265a;--card:#382c5c;--ink:#fff4d6;--line:#fff4d6;--soft:#2b2048;--mute:#c9bde6}
+}
+:root[data-theme="dark"]{--bg:#241a3d;--dot:#33265a;--card:#382c5c;--ink:#fff4d6;--line:#fff4d6;--soft:#2b2048;--mute:#c9bde6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:"Baloo Da 2","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:var(--bg);
+  background-image:radial-gradient(var(--dot) 2px,transparent 2px);background-size:22px 22px;color:var(--ink);min-height:100vh}
+.wrap{max-width:440px;margin:auto;padding:18px 16px 28px}
+.head{text-align:center;padding:14px 0 6px}
+.mascot{font-size:64px;display:inline-block;animation:bob 2.2s ease-in-out infinite}
+h1{font-size:34px;font-weight:800;color:var(--pink);-webkit-text-stroke:1.5px var(--line);paint-order:stroke fill;text-shadow:3px 3px 0 var(--line);line-height:1.2}
+.sub{color:var(--mute);font-weight:500;margin-top:4px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:6px 6px 0 var(--line);padding:22px;margin-top:18px}
+h2{font-size:23px;font-weight:800;text-align:center;margin-bottom:14px}
+.tag{display:inline-block;background:var(--yellow);color:#2b2140;border:2.5px solid var(--line);border-radius:999px;padding:1px 14px;font-weight:700;font-size:14px;margin-bottom:10px}
+.tagrow{text-align:center}
+label{font-weight:700;font-size:15px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;margin:8px 0 14px;border:3px solid var(--line);border-radius:16px;background:var(--soft);color:var(--ink);outline:none}
+input:focus,textarea:focus{box-shadow:0 0 0 4px var(--blue)}
+textarea{height:110px;resize:none}
+.cnt{text-align:right;color:var(--mute);font-size:13px;margin-top:-8px;margin-bottom:6px}
+button{width:100%;font:inherit;font-size:18px;font-weight:800;padding:12px;border:3px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);cursor:pointer;color:#2b2140;margin-top:8px;transition:transform .08s,box-shadow .08s}
+button:active:not(:disabled){transform:translateY(5px);box-shadow:0 0 0 var(--line)}
+button:disabled{opacity:.6;cursor:not-allowed}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.b-main{background:var(--yellow)}.b-share{background:var(--green)}.b-pink{background:var(--pink)}
+.hidden{display:none!important}
+.prev{font-size:80px;text-align:center;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.grid button{font-size:26px;padding:6px 0;margin:0;border-radius:14px;box-shadow:0 3px 0 var(--line);background:var(--soft)}
+.grid button.on{background:var(--yellow);transform:translateY(-2px)}
+.meter{background:var(--soft);border:3px solid var(--line);border-radius:20px;padding:14px;text-align:center}
+.meter b{font-size:36px;color:var(--blue)}
+.track{height:18px;border:3px solid var(--line);border-radius:999px;background:var(--card);overflow:hidden;margin-top:8px}
+.fill{height:100%;width:0;background:var(--pink);transition:width .4s}
+.lock{font-size:70px;text-align:center;margin:14px 0 4px}
+.txt{text-align:center;line-height:1.7;color:var(--mute);font-weight:500}
+.note{text-align:center;color:var(--mute);font-size:12.5px;margin-top:12px}
+.msg{background:var(--soft);border:3px dashed var(--line);border-radius:20px;padding:18px;text-align:center;margin-top:8px}
+.msg .big{font-size:90px}
+.msg p{font-size:18px;line-height:1.7;overflow-wrap:anywhere;font-weight:500}
+.over{position:fixed;inset:0;background:var(--blue);display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:10;color:#fff}
+.over h1{color:var(--yellow);margin-bottom:12px}
+.over p{line-height:1.7;margin-bottom:10px;font-weight:500}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:22px}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.mascot{animation:none}.fill{transition:none}}
+.splash{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .3s}
+.splash img{max-width:100%;max-height:100%;object-fit:contain}
+.splash.out{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="splash" id="splash"><img src="Op.png" alt="" onerror="hideSplash()"></div>
+<div class="wrap">
+  <div class="head">
+    <div class="mascot">💌</div>
+    <h1>সিক্রেট মেসেজ</h1>
+    <p class="sub">নিজের মনের কথা সুন্দর করে সাজিয়ে পাঠাও</p>
+  </div>
+
+  <div class="card" id="s1">
+    <div class="tagrow"><span class="tag">ধাপ ১ / ৩</span></div>
+    <h2>👤 তোমার নাম কী?</h2>
+    <label for="name">নাম লেখো</label>
+    <input id="name" maxlength="30" placeholder="যেমন: রিয়া">
+    <button class="b-main" onclick="go(1)">পরের ধাপ</button>
+  </div>
+
+  <div class="card hidden" id="s2">
+    <div class="tagrow"><span class="tag">ধাপ ২ / ৩</span></div>
+    <h2>💖 একটি ইমোজি বেছে নাও</h2>
+    <div class="prev" id="prev">❤️</div>
+    <div class="grid" id="grid"></div>
+    <button class="b-main" onclick="go(2)">পরের ধাপ</button>
+  </div>
+
+  <div class="card hidden" id="s3">
+    <div class="tagrow"><span class="tag">ধাপ ৩ / ৩</span></div>
+    <h2>✍️ মেসেজ লেখো</h2>
+    <label for="message">তোমার মেসেজ</label>
+    <textarea id="message" maxlength="150" placeholder="মনের কথাটা এখানে লেখো…"></textarea>
+    <p class="cnt"><span id="cc">0</span>/150</p>
+    <button class="b-main" onclick="go(3)">মেসেজ সিল করো</button>
+  </div>
+
+  <div class="card hidden" id="locked">
+    <div class="meter">
+      <div>শেয়ার অগ্রগতি</div>
+      <b><span id="count">0</span>/<span id="goal">20</span></b>
+      <div class="track"><div class="fill" id="bar"></div></div>
+    </div>
+    <div class="lock">🔒</div>
+    <h2>তোমার মেসেজ সিল করা আছে</h2>
+    <p class="txt">মেসেজ খুলতে মোট ২০ জনকে পাঠাতে হবে। নিচের বাটনে ট্যাপ করে WhatsApp-এ প্রতিবার ৫ জনকে বেছে নিয়ে পাঠাও।</p>
+    <button class="b-share" id="shareBtn" onclick="share()">🟢 ৫ জনকে পাঠাও</button>
+  </div>
+
+  <div class="card hidden" id="final">
+    <div style="text-align:center;font-size:54px">🎉</div>
+    <h2>মেসেজ খুলে গেছে!</h2>
+    <div class="msg">
+      <h2 id="fn"></h2>
+      <div class="big" id="fe"></div>
+      <p id="fm"></p>
+    </div>
+  </div>
+
+  <p class="foot">সিক্রেট মেসেজ © 2026 · ভালোবাসা দিয়ে তৈরি ❤️</p>
+</div>
+
+<div class="over" id="over">
+  <div>
+    <h1>🎉 অভিনন্দন!</h1>
+    <p>তুমি ২০ জনকে পাঠানো সম্পন্ন করেছ।<br>এবার তোমার সিক্রেট মেসেজ খোলার পালা।</p>
+    <button class="b-main" onclick="unlock()">মেসেজ খোলো 💌</button>
+  </div>
+</div>
+
+<script>
+var GOAL=20,PER=5,emoji="❤️",data=null,count=0,timerOn=false;
+var E=["❤️","😍","🥰","😘","💕","💖","💗","💓","💞","💘","🌹","🌸","😊","🥺","🤗","🫶","💙","💜","🧡","💚","🤍","🖤","🦋","💌"];
+function $(i){return document.getElementById(i)}
+function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function hideSplash(){var e=$("splash");if(e){e.classList.add("out");setTimeout(function(){e.remove()},400)}}
+setTimeout(hideSplash,1000);
+
+E.forEach(function(x){
+  var b=document.createElement("button");b.textContent=x;b.setAttribute("aria-label",x);
+  if(x===emoji)b.className="on";
+  b.onclick=function(){emoji=x;$("prev").textContent=x;
+    document.querySelectorAll("#grid button").forEach(function(n){n.className=""});b.className="on"};
+  $("grid").appendChild(b);
+});
+$("message").addEventListener("input",function(){$("cc").textContent=this.value.length});
+
+function go(n){
+  if(n===1){
+    if(!$("name").value.trim()){alert("আগে তোমার নাম লেখো।");return}
+    $("s1").classList.add("hidden");$("s2").classList.remove("hidden");
+  }else if(n===2){
+    $("s2").classList.add("hidden");$("s3").classList.remove("hidden");
+  }else{
+    var m=$("message").value.trim();
+    if(!m){alert("মেসেজ খালি রাখা যাবে না।");return}
+    data={name:$("name").value.trim(),emoji:emoji,message:m};
+    sset("sm_data",JSON.stringify(data));
+    $("s3").classList.add("hidden");$("locked").classList.remove("hidden");
+    wait();
+  }
+}
+
+function wait(){
+  if(timerOn)return;timerOn=true;
+  var b=$("shareBtn"),s=5;b.disabled=true;b.textContent="অপেক্ষা করো… "+s+" সেকেন্ড";
+  var t=setInterval(function(){
+    s--;b.textContent="অপেক্ষা করো… "+s+" সেকেন্ড";
+    if(s<=0){clearInterval(t);timerOn=false;b.disabled=false;b.textContent="🟢 ৫ জনকে পাঠাও"}
+  },1000);
+}
+
+function share(){
+  if(!data||count>=GOAL)return;
+  count=Math.min(GOAL,count+PER);
+  sset("sm_count",String(count));draw();
+  var t="💌 সিক্রেট মেসেজ\n\nপাঠিয়েছে: "+data.name+"\n\n"+data.emoji+"\n\n"+data.message+"\n\n🔗 "+location.origin+location.pathname;
+  window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
+  if(count>=GOAL)setTimeout(function(){$("over").style.display="flex"},700);
+  else wait();
+}
+
+function draw(){
+  $("count").textContent=count;$("goal").textContent=GOAL;
+  $("bar").style.width=(count/GOAL*100)+"%";
+}
+
+function show(){
+  $("over").style.display="none";
+  $("locked").classList.add("hidden");$("final").classList.remove("hidden");
+  $("fn").textContent=data.name;$("fe").textContent=data.emoji;$("fm").textContent=data.message;
+}
+function unlock(){if(count>=GOAL){sset("sm_open","1");show()}}
+
+(function(){
+  var s=sget("sm_data");
+  if(s){
+    try{
+      data=JSON.parse(s);count=Number(sget("sm_count")||0);
+      $("s1").classList.add("hidden");
+      if(sget("sm_open")==="1"||count>=GOAL){count=Math.max(count,GOAL);show()}
+      else{$("locked").classList.remove("hidden");wait()}
+    }catch(e){data=null}
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
